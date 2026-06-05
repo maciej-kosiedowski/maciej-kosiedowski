@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Capacitor native projects (generated with `cap add`)
+/android/
+/ios/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Test / coverage
+coverage/
+
+# Signing secrets — NEVER commit these
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.cer
+*.certSigningRequest
+release.keystore
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+*.env
+.env.*
+!.env.example
+
+# PWA generated assets are committed on purpose (public/pwa-*),
+# but generated dev artifacts are not:
+dev-dist/
