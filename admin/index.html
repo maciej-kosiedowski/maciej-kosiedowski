@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel administracyjny — SEM Override</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ekran logowania -->
+  <div id="login-view" class="login-view">
+    <form id="login-form" class="login-card">
+      <h1>SEM Override</h1>
+      <p class="subtitle">Panel administracyjny</p>
+
+      <label for="role">Rola</label>
+      <select id="role" name="role">
+        <option value="super_admin">Super Admin</option>
+        <option value="seo">SEO</option>
+      </select>
+
+      <label for="password">Hasło</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+
+      <button type="submit">Zaloguj się</button>
+      <p id="login-error" class="error" hidden></p>
+      <p class="hint">Demo: Super Admin — <code>admin</code>, SEO — <code>seo</code></p>
+    </form>
+  </div>
+
+  <!-- Panel -->
+  <div id="app-view" class="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">SEM Override <span class="env">panel</span></div>
+      <div class="session">
+        <span id="role-badge" class="badge"></span>
+        <button id="logout-btn" class="ghost">Wyloguj</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Lista -->
+      <section class="sidebar">
+        <div class="sidebar-head">
+          <input id="search" type="search" placeholder="Szukaj po ścieżce lub tytule…" />
+          <button id="new-btn" class="primary" title="Nowy wpis">+ Nowy</button>
+        </div>
+        <ul id="entry-list" class="entry-list"></ul>
+        <div class="sidebar-foot">
+          <button id="export-btn" class="ghost">Eksport JSON</button>
+          <button id="import-btn" class="ghost">Import JSON</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+      </section>
+
+      <!-- Edytor -->
+      <section class="editor">
+        <div id="empty-state" class="empty-state">
+          <p>Wybierz wpis z listy lub utwórz nowy, aby edytować SEM override.</p>
+        </div>
+
+        <form id="entry-form" class="entry-form" hidden>
+          <div class="form-head">
+            <h2 id="form-title">Edycja wpisu</h2>
+            <label class="switch">
+              <input id="f-enabled" type="checkbox" />
+              <span>Aktywny</span>
+            </label>
+          </div>
+
+          <div class="grid">
+            <div class="field full">
+              <label for="f-path">Ścieżka / URL <span class="req">*</span></label>
+              <input id="f-path" type="text" placeholder="/oferta/produkt" required />
+            </div>
+
+            <div class="field full">
+              <label for="f-title">Meta title</label>
+              <input id="f-title" type="text" maxlength="120" />
+              <small class="counter" data-for="f-title"></small>
+            </div>
+
+            <div class="field full">
+              <label for="f-description">Meta description</label>
+              <textarea id="f-description" rows="3" maxlength="320"></textarea>
+              <small class="counter" data-for="f-description"></small>
+            </div>
+
+            <div class="field full">
+              <label for="f-keywords">Meta keywords</label>
+              <input id="f-keywords" type="text" placeholder="słowo1, słowo2, słowo3" />
+            </div>
+
+            <div class="field full">
+              <label for="f-canonical">Canonical URL</label>
+              <input id="f-canonical" type="url" placeholder="https://example.com/oferta/produkt" />
+            </div>
+
+            <div class="field">
+              <label for="f-robots">Robots</label>
+              <select id="f-robots">
+                <option value="index,follow">index, follow</option>
+                <option value="noindex,follow">noindex, follow</option>
+                <option value="index,nofollow">index, nofollow</option>
+                <option value="noindex,nofollow">noindex, nofollow</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="f-priority">Priorytet (sitemap)</label>
+              <input id="f-priority" type="number" min="0" max="1" step="0.1" placeholder="0.5" />
+            </div>
+
+            <div class="field full">
+              <label for="f-og-title">OG title</label>
+              <input id="f-og-title" type="text" />
+            </div>
+
+            <div class="field full">
+              <label for="f-og-description">OG description</label>
+              <textarea id="f-og-description" rows="2"></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="f-og-image">OG image URL</label>
+              <input id="f-og-image" type="url" placeholder="https://example.com/og.png" />
+            </div>
+          </div>
+
+          <div class="meta-info">
+            <span id="meta-updated"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary">Zapisz</button>
+            <button type="button" id="delete-btn" class="danger admin-only">Usuń</button>
+            <span id="save-status" class="save-status" hidden>Zapisano ✓</span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
